@@ -84,4 +84,4 @@ def health():
 
 if __name__ == "__main__":
     start_scheduler(sheets, conversation)
-    app.run(host="0.0.0.0", port=config.PORT)
+    app.run(host="0.0.0.0", port=config.PORT, debug=False)
