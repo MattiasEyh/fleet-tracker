@@ -15,11 +15,20 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-config = Config()
-whatsapp = WhatsAppClient(config)
-sheets = SheetsClient(config)
-email_service = EmailService(config)
-conversation = ConversationManager(config, whatsapp, sheets, email_service)
+try:
+    config = Config()
+    logger.info("Config loaded OK")
+    whatsapp = WhatsAppClient(config)
+    logger.info("WhatsApp client OK")
+    sheets = SheetsClient(config)
+    logger.info("Sheets client OK")
+    email_service = EmailService(config)
+    logger.info("Email service OK")
+    conversation = ConversationManager(config, whatsapp, sheets, email_service)
+    logger.info("App initialized OK")
+except Exception as e:
+    logger.exception("STARTUP ERROR: %s", e)
+    raise
 
 app = Flask(__name__)
 
