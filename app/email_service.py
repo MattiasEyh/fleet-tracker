@@ -52,11 +52,14 @@ Cordialement,
         msg["Subject"] = subject
         msg.attach(MIMEText(body, "plain", "utf-8"))
 
+        logger.info("Connecting to Gmail SMTP...")
         try:
-            with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+            with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15) as server:
+                logger.info("SMTP connected, logging in as %s", self.gmail_user)
                 server.login(self.gmail_user, self.gmail_password)
+                logger.info("SMTP login OK, sending email to %s", to)
                 server.send_message(msg)
             logger.info("Maintenance email sent to %s for %s", to, vehicle)
-        except smtplib.SMTPException as e:
+        except Exception as e:
             logger.error("Failed to send email to %s: %s", to, e)
             raise
