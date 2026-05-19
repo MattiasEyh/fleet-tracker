@@ -4,4 +4,4 @@ gspread==6.1.2
 google-auth==2.29.0
 APScheduler==3.10.4
 python-dotenv==1.0.1
-resend==2.0.0
+requests==2.32.3

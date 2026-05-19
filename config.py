@@ -13,8 +13,8 @@ class Config:
     GOOGLE_SHEET_ID = os.getenv("GOOGLE_SHEET_ID")
     GOOGLE_CREDENTIALS_FILE = os.getenv("GOOGLE_CREDENTIALS_FILE", "credentials.json")
 
-    RESEND_API_KEY = os.getenv("RESEND_API_KEY")
-    RESEND_SENDER = os.getenv("RESEND_SENDER", "Fleet Bot <onboarding@resend.dev>")
+    BREVO_API_KEY = os.getenv("BREVO_API_KEY")
+    BREVO_SENDER_EMAIL = os.getenv("BREVO_SENDER_EMAIL")
     GARAGE_FORD_EMAIL = os.getenv("GARAGE_FORD_EMAIL")
     GARAGE_OTHER_EMAIL = os.getenv("GARAGE_OTHER_EMAIL")
     COMPANY_NAME = os.getenv("COMPANY_NAME", "Mon Entreprise")
