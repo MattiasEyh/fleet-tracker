@@ -1,17 +1,16 @@
 import logging
-import smtplib
 from datetime import datetime
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
+
+import resend
 
 logger = logging.getLogger(__name__)
 
 
 class EmailService:
     def __init__(self, config):
-        self.gmail_user = config.GMAIL_USER
-        self.gmail_password = config.GMAIL_PASSWORD
+        resend.api_key = config.RESEND_API_KEY
         self.company_name = config.COMPANY_NAME
+        self.sender = config.RESEND_SENDER  # ex: "Fleet Bot <onboarding@resend.dev>"
 
     def send_maintenance_request(
         self,
@@ -46,20 +45,11 @@ Cordialement,
 {self.company_name}
 """
 
-        msg = MIMEMultipart()
-        msg["From"] = self.gmail_user
-        msg["To"] = to
-        msg["Subject"] = subject
-        msg.attach(MIMEText(body, "plain", "utf-8"))
-
-        logger.info("Connecting to Gmail SMTP...")
-        try:
-            with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15) as server:
-                logger.info("SMTP connected, logging in as %s", self.gmail_user)
-                server.login(self.gmail_user, self.gmail_password)
-                logger.info("SMTP login OK, sending email to %s", to)
-                server.send_message(msg)
-            logger.info("Maintenance email sent to %s for %s", to, vehicle)
-        except Exception as e:
-            logger.error("Failed to send email to %s: %s", to, e)
-            raise
+        logger.info("Sending email to %s for %s...", to, vehicle)
+        response = resend.Emails.send({
+            "from": self.sender,
+            "to": [to],
+            "subject": subject,
+            "text": body,
+        })
+        logger.info("Email sent, id: %s", response.get("id"))
